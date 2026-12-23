@@ -1,0 +1,24 @@
+# NOTICE — atribuições e fronteiras de licença
+
+Código próprio e documentação deste repositório: MIT (ver `LICENSE`),
+© 2026 Samuel Marques Pinheiro da Silva.
+
+## Origem do cálculo
+
+As funções `calculateBdi`, `tributoPorForaContratoPublico` e
+`rebalanceContract` replicam, sem alteração de regra, as funções de mesmo
+nome de `SamuelMPS/motor-tributario-br` (MIT, mesmo autor), com os mesmos
+casos-ouro. A fonte única da regra fiscal é o motor; se ele mudar, este
+repositório deve ser ressincronizado e os casos-ouro, refeitos. Não há
+duas verdades: divergência entre os dois é defeito a corrigir, não opção.
+
+## Lei e atos oficiais
+
+Lei 14.133/2021, LC 214/2025, Resolução do Senado nº 61/2026, Acórdão
+TCU 2622/2013 e demais atos citados são atos oficiais; esta aplicação os
+referencia, não os relicencia.
+
+## Marca
+
+A licença MIT cobre o código. Não licencia marca nem nome comercial de
+produtos que usem esta aplicação.

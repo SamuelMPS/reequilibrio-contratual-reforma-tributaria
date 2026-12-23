@@ -1,0 +1,104 @@
+# reequilibrio-contratual-reforma-tributaria
+
+Aplicação local e gratuita para repactuação, reajuste e reequilíbrio de
+contratos administrativos na transição da Reforma Tributária. Roda na sua
+máquina com um comando, sem conta, sem e-mail, sem banco e sem rede
+externa. Valores em centavos inteiros, premissa nunca presumida, memória
+de cálculo com fundamento em cada resultado.
+
+O problema: a partir de 01/03/2027 a CBS e as novas alíquotas do IBS
+passam a valer sobre contratos em execução, e gestor, fiscal de contrato
+e contratada precisam separar três coisas que não se misturam —
+repactuação por custo de mão de obra, reajuste por índice contratual e
+reequilíbrio pela alteração tributária — e provar a variação pela carga
+tributária efetiva, com créditos, não pela alíquota nominal.
+
+> Ferramenta educacional e de apoio ao cálculo. **Não é parecer jurídico
+> nem fiscal**, não decide elegibilidade nem substitui a leitura do
+> contrato e da legislação vigente. Sem garantia, nos termos da licença
+> MIT. Manutenção por hobby, sem suporte.
+
+## O que faz
+
+1. **Classifica o instrumento** pela causa declarada: alteração
+   tributária é reequilíbrio (LC 214/2025, arts. 373 a 376; Lei
+   14.133/2021, arts. 124, II, "d", e 134); custo de mão de obra em
+   serviço contínuo com dedicação exclusiva é repactuação (art. 135);
+   índice previsto no contrato é reajuste em sentido estrito (art. 136).
+   Sem a declaração que o instrumento exige, a resposta é
+   "não confirmado", não um chute.
+2. **Reequilibra pelo BDI**, na fórmula do Acórdão TCU 2622/2013, com
+   tributos por dentro declarados por quem usa e CBS/IBS por fora. Em
+   contrato público de 2027, de março em diante, aplica CBS de 10,4%
+   (referência de 10,5% da Resolução do Senado nº 61/2026 menos 0,1 p.p.)
+   com redutor de 39,7% nas compras da administração direta, autarquias
+   e fundações, mais IBS de 0,1%, fora da base do ISS (LC 214/2025,
+   art. 12, § 2º, V). Exceções declaradas do art. 472, parágrafo único
+   (fornecedor do Simples/MEI, compra presencial com dispensa) ficam sem
+   redutor, e isso sai escrito no resultado. Janeiro e fevereiro de
+   2027 mantêm o regime anterior. Itens em quantidade e custo base,
+   impacto global, índice de reajuste em coluna própria, CSV e impressão.
+3. **Compara a carga tributária efetiva** antes e depois: débito menos
+   crédito aproveitável, sobre a base econômica, com o sentido da
+   variação e a consequência processual — pedido da contratada se a
+   carga sobe, revisão de ofício se desce. Crédito não declarado para a
+   conta; crédito zero se declara zero.
+
+## O que não faz — limites
+
+- **Não decide elegibilidade jurídica.** Se o contrato está no regime
+  especial dos arts. 373 a 376, no regime geral da Lei 14.133/2021 ou
+  fora do escopo é leitura do caso concreto. A aplicação classifica pela
+  causa declarada e calcula; não julga.
+- **Não apura crédito por você.** Crédito aproveitável, estoque, regime
+  da contratada e repasse entram declarados. Crédito perdido por omissão
+  da contratada não é transferido à Administração por esta conta.
+- **Redutor de compras públicas só está fixado para 2027.** Para outro
+  ano, o percentual por fora informado é estimativa declarada, e o
+  resultado diz isso.
+- **Alíquotas de transição de 2028 em diante** não são projetadas aqui;
+  o campo de CBS/IBS por fora aceita o percentual que você declarar.
+- **Repactuação e reajuste não são calculados em detalhe**: a aplicação
+  classifica o instrumento e separa o índice em coluna própria no
+  reequilíbrio. Planilha de custo de mão de obra e série histórica do
+  índice são do seu processo.
+- **Efeito indireto** de preço de fornecedor não entra na conta de
+  primeira ordem dos arts. 373 a 376.
+
+## Fundamento e fontes
+
+- Lei 14.133/2021, arts. 92, 124, II, "d", 134, 135 e 136.
+- LC 214/2025, arts. 12, § 2º, V, 347, 373 a 377 e 472.
+- Resolução do Senado nº 61/2026: CBS de referência de 10,5% para 2027
+  e redutor de 39,7% nas compras públicas.
+- Vigência: janeiro e fevereiro de 2027 no regime anterior; tributos
+  novos de 01/03/2027 (ADIs 8.053/8.071, homologação de acordo em
+  21/12/2026, *ad referendum* do Plenário do STF até 22/12/2026). Se o
+  Plenário decidir diferente, o resultado de janeiro e fevereiro muda.
+- Fórmula do BDI: Acórdão TCU 2622/2013.
+- Origem do cálculo e fronteiras de licença: `NOTICE`. O cálculo replica
+  sem alteração de regra o de `SamuelMPS/motor-tributario-br`, com os
+  mesmos casos-ouro; a fonte única da regra é o motor.
+
+## Como rodar
+
+Requer Node ≥ 20. Sem dependências para instalar.
+
+```bash
+npm start     # http://127.0.0.1:4173, só na sua máquina
+npm test      # testes e casos-ouro, sem rede
+npm run exemplo
+```
+
+O servidor ouve apenas no loopback e recusa `HOST` externo. Nada é
+salvo: fechar a página apaga o que foi digitado. Para guardar o
+resultado, baixe o CSV ou imprima em PDF.
+
+## Estado
+
+Obra entregue, manutenção por hobby quando houver tempo, sem suporte e
+sem promessa de atualização. Erro com fonte pode ser aberto como issue;
+correção fiscal só entra com fundamento e caso-ouro.
+
+Autor: Samuel Marques Pinheiro da Silva, auditor fiscal de tributos.
+Licença MIT no código; marca não licenciada (ver `NOTICE`).

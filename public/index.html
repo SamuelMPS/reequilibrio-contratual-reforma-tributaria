@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reequilíbrio contratual na Reforma Tributária</title>
+<meta name="description" content="Aplicação local e gratuita: repactuação, reajuste e reequilíbrio de contratos administrativos na transição da Reforma Tributária. Não é parecer jurídico nem fiscal.">
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--text:#17202a;--muted:#5b6b7a;--line:#d8dee5;--accent:#0b6e4f;--err:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#10161c;--card:#18212b;--text:#e8eef4;--muted:#9fb0bf;--line:#2b3947;--accent:#3ecf9a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}h1{font-size:26px;margin:0 0 6px}h2{font-size:17px;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 18px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:4px}
+label{font-size:13px;font-weight:600}input,select{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font-size:15px;min-height:44px}
+.hint{font-size:13px;color:var(--muted)}button{min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:15px}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.kpi{border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi b{display:block;font-size:20px}.kpi span{font-size:13px;color:var(--muted)}.erro{color:var(--err);font-weight:600}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}.check{flex-direction:row;align-items:center;gap:8px}.check input{min-height:auto;width:20px;height:20px}
+@media print{.no-print{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<main>
+<h1>Reequilíbrio contratual na Reforma Tributária</h1>
+<p class="sub">Repactuação, reajuste e reequilíbrio de contratos administrativos na transição do IBS/CBS. Roda na sua máquina, sem conta e sem enviar dado para fora. <strong>Não é parecer jurídico nem fiscal.</strong></p>
+
+<section class="card no-print">
+<h2>1. Qual é o instrumento?</h2>
+<div class="grid">
+<div class="field"><label for="causa">Causa da variação</label>
+<select id="causa"><option value="">Selecione</option><option value="tributaria">Alteração tributária (Reforma)</option><option value="mao-de-obra">Custo de mão de obra / dissídio</option><option value="indice">Índice de preços do contrato</option></select></div>
+<div class="field check"><input type="checkbox" id="dedicacao"><label for="dedicacao">Serviço contínuo com dedicação exclusiva de mão de obra</label></div>
+<div class="field check"><input type="checkbox" id="indicePrevisto"><label for="indicePrevisto">Índice de reajuste previsto no contrato</label></div>
+</div>
+<div class="row"><button id="btnInstrumento" type="button">Classificar</button></div>
+<div id="instrumento" aria-live="polite"></div>
+</section>
+
+<form class="card no-print" id="form">
+<h2>2. Reequilíbrio pelo BDI (Lei 14.133/2021, fórmula do TCU)</h2>
+<p class="hint">Tributos por dentro começam vazios: dependem do regime da contratada e não são presumidos. Componentes do BDI são premissas declaradas e editáveis, com referência do TCU já preenchida. Em contrato público de 2027, de março em diante, o cálculo aplica CBS de 10,4% com redutor de 39,7% nas compras públicas, mais IBS de 0,1%, fora da base do ISS. Janeiro e fevereiro de 2027 mantêm o regime anterior.</p>
+<div class="grid">
+<div class="field"><label for="tOriginal">Tributos originais por dentro (%) *</label><input id="tOriginal" inputmode="decimal" required></div>
+<div class="field"><label for="tReeq">Tributos remanescentes por dentro (%) *</label><input id="tReeq" inputmode="decimal" required></div>
+<div class="field"><label for="tPorFora">CBS/IBS por fora (%) — só se não for contrato público de 2027</label><input id="tPorFora" inputmode="decimal"></div>
+<div class="field"><label for="ano">Ano da competência</label><input id="ano" type="number" value="2027"></div>
+<div class="field"><label for="mes">Mês da competência</label><input id="mes" type="number" min="1" max="12" value="3"></div>
+<div class="field"><label for="iss">ISS na base do preço (%)</label><input id="iss" inputmode="decimal" value="5"></div>
+<div class="field check"><input type="checkbox" id="publico" checked><label for="publico">Contratante é administração direta, autarquia ou fundação pública</label></div>
+<div class="field check"><input type="checkbox" id="simplesMei"><label for="simplesMei">Fornecedor do Simples/MEI (exceção ao redutor)</label></div>
+<div class="field"><label for="indice">Índice de reajuste</label><select id="indice"><option>IPCA</option><option>INPC</option><option>IGP-M</option><option>INCC</option></select></div>
+<div class="field"><label for="variacao">Variação do índice (%, vazio = sem reajuste)</label><input id="variacao" inputmode="decimal"></div>
+</div>
+<details><summary>Componentes do BDI (editáveis)</summary>
+<p class="hint">AC administração central, S seguros, R riscos, G garantias, DF despesas financeiras, L lucro. Altere só se o contrato usar percentuais diferentes.</p>
+<div class="grid" id="bdi"></div></details>
+<h2 style="margin-top:16px">Itens do contrato</h2>
+<div id="itens"></div>
+<div class="row" style="justify-content:flex-start"><button type="button" id="addItem">Adicionar item</button></div>
+<div class="row"><button class="primary" type="submit">Calcular reequilíbrio</button></div>
+</form>
+
+<section class="card no-print">
+<h2>3. Carga tributária efetiva, antes e depois</h2>
+<p class="hint">O reequilíbrio da Reforma se prova pela carga efetiva: débito menos crédito aproveitável, sobre a base econômica. Crédito não é presumido; se não há, declare zero.</p>
+<div class="grid">
+<div class="field"><label for="debAntes">Débitos antes (R$) *</label><input id="debAntes" inputmode="decimal"></div>
+<div class="field"><label for="credAntes">Créditos aproveitáveis antes (R$) *</label><input id="credAntes" inputmode="decimal"></div>
+<div class="field"><label for="baseAntes">Base econômica antes (R$) *</label><input id="baseAntes" inputmode="decimal"></div>
+<div class="field"><label for="debDepois">Débitos depois (R$) *</label><input id="debDepois" inputmode="decimal"></div>
+<div class="field"><label for="credDepois">Créditos aproveitáveis depois (R$) *</label><input id="credDepois" inputmode="decimal"></div>
+<div class="field"><label for="baseDepois">Base econômica depois (R$) *</label><input id="baseDepois" inputmode="decimal"></div>
+</div>
+<div class="row"><button id="btnCarga" type="button">Comparar carga efetiva</button></div>
+<div id="carga" aria-live="polite"></div>
+</section>
+
+<div id="erro" class="erro" aria-live="polite"></div>
+<section id="resultado"></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const brl=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pct=v=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+const num=v=>{const s=String(v).trim().replace(/\./g,'').replace(',','.');return s===''?null:Number(s)};
+const bdiCampos=[['ac','AC — Administração central (%)','4'],['s','S — Seguros (%)','0,8'],['r','R — Riscos (%)','1'],['g','G — Garantias (%)','0,8'],['df','DF — Despesas financeiras (%)','1,2'],['l','L — Lucro (%)','8']];
+$('bdi').innerHTML=bdiCampos.map(([k,l,v])=>`<div class="field"><label for="bdi-${k}">${l}</label><input id="bdi-${k}" inputmode="decimal" value="${v}"></div>`).join('');
+let itens=[{descricao:'',quantidade:'',custo:''}];
+function renderItens(){$('itens').innerHTML=itens.map((i,x)=>`<div class="grid" style="margin-bottom:8px">
+<div class="field"><label>Descrição do item ${x+1} *</label><input data-i="${x}" data-k="descricao" value="${i.descricao.replace(/"/g,'&quot;')}"></div>
+<div class="field"><label>Quantidade *</label><input data-i="${x}" data-k="quantidade" inputmode="decimal" value="${i.quantidade}"></div>
+<div class="field"><label>Custo unitário base (R$) *</label><input data-i="${x}" data-k="custo" inputmode="decimal" value="${i.custo}"></div></div>`).join('');
+document.querySelectorAll('#itens input').forEach(el=>el.addEventListener('input',()=>{itens[el.dataset.i][el.dataset.k]=el.value}))}
+renderItens();
+$('addItem').onclick=()=>{itens.push({descricao:'',quantidade:'',custo:''});renderItens()};
+async function post(rota,corpo){const r=await fetch(rota,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corpo)});const d=await r.json();if(!r.ok)throw new Error(d.erro||'Erro no cálculo.');return d}
+$('btnInstrumento').onclick=async()=>{try{$('erro').textContent='';const d=await post('/api/instrumento',{causa:$('causa').value,alteracaoTributaria:$('causa').value==='tributaria',servicoContinuoDedicacaoExclusiva:$('dedicacao').checked,indicePrevistoNoContrato:$('indicePrevisto').checked});
+$('instrumento').innerHTML=`<p><strong>${d.rotulo}</strong> — ${d.fundamento}</p><p class="hint">${d.observacao}</p>`}catch(e){$('erro').textContent=e.message}};
+$('btnCarga').onclick=async()=>{try{$('erro').textContent='';const d=await post('/api/carga-efetiva',{antes:{debitos:num($('debAntes').value),creditosAproveitaveis:num($('credAntes').value),baseEconomica:num($('baseAntes').value)},depois:{debitos:num($('debDepois').value),creditosAproveitaveis:num($('credDepois').value),baseEconomica:num($('baseDepois').value)}});
+$('carga').innerHTML=`<div class="kpis"><div class="kpi"><span>Carga efetiva antes</span><b>${pct(d.antes.cargaEfetivaPercent)}</b></div><div class="kpi"><span>Carga efetiva depois</span><b>${pct(d.depois.cargaEfetivaPercent)}</b></div><div class="kpi"><span>Variação</span><b>${pct(d.variacaoPontosPercentuais)}</b></div></div><p class="hint">${d.observacao}</p>`}catch(e){$('erro').textContent=e.message}};
+let ultimo=null;
+$('form').onsubmit=async e=>{e.preventDefault();try{$('erro').textContent='';
+const bdi={};for(const[k]of bdiCampos)bdi[k]=(num($('bdi-'+k).value)??0)/100;
+const d=await post('/api/reequilibrio',{bdiOriginal:{...bdi,t:(num($('tOriginal').value)??0)/100,tPorFora:0},bdiReequilibrado:{...bdi,t:(num($('tReeq').value)??0)/100,tPorFora:(num($('tPorFora').value)??0)/100},ano:Number($('ano').value),mes:Number($('mes').value),contratantePublico:$('publico').checked,fornecedorSimplesMei:$('simplesMei').checked,issPercent:num($('iss').value)??0,indiceReajuste:$('indice').value,variacaoIndicePercent:num($('variacao').value)??0,itens:itens.map(i=>({descricao:i.descricao,quantidade:num(i.quantidade),custoUnitarioBase:num(i.custo)}))});
+ultimo=d;
+$('resultado').innerHTML=`<section class="card"><h2>Resultado</h2><div class="kpis">
+<div class="kpi"><span>BDI original</span><b>${pct(d.bdiOriginalPercent)}</b></div>
+<div class="kpi"><span>BDI reequilibrado</span><b>${pct(d.bdiReequilibradoPercent)}</b></div>
+<div class="kpi"><span>Valor global original</span><b>${brl(d.valorGlobalOriginal)}</b></div>
+<div class="kpi"><span>Valor global reequilibrado</span><b>${brl(d.valorGlobalReequilibrado)}</b></div>
+<div class="kpi"><span>Impacto tributário</span><b>${brl(d.impactoGlobalTributario)}</b></div>
+<div class="kpi"><span>Com ${d.indiceReajuste} (${pct(d.variacaoIndicePercent)})</span><b>${brl(d.valorGlobalComIndice)}</b></div></div>
+<table><thead><tr><th>Item</th><th class="n">Qtd</th><th class="n">Original</th><th class="n">Reequilibrado</th><th class="n">Com índice</th></tr></thead>
+<tbody>${d.itens.map(i=>`<tr><td>${i.descricao}</td><td class="n">${i.quantidade}</td><td class="n">${brl(i.totalOriginal)}</td><td class="n">${brl(i.totalReequilibrado)}</td><td class="n">${brl(i.totalComIndice)}</td></tr>`).join('')}</tbody></table>
+${d.observacoesLegais.length?`<ul>${d.observacoesLegais.map(o=>`<li>${o}</li>`).join('')}</ul>`:''}
+<table><thead><tr><th>Memória de cálculo</th><th>Fórmula</th><th class="n">Resultado</th></tr></thead>
+<tbody>${d.memoriaCalculo.map(m=>`<tr><td>${m.label}</td><td>${m.formula}</td><td class="n">${m.isPercent?pct(m.valor):brl(m.valor)}</td></tr>`).join('')}</tbody></table>
+<p class="hint">Não é parecer jurídico nem fiscal. Confira enquadramento, créditos e cláusulas do contrato antes de decidir.</p>
+<div class="row no-print"><button type="button" id="csv">Baixar CSV</button><button type="button" onclick="window.print()">Imprimir / PDF</button></div></section>`;
+$('csv').onclick=()=>{const rows=[['Item','Qtd','Custo base','Original','Reequilibrado','Com indice'],...ultimo.itens.map(i=>[i.descricao,i.quantidade,i.custoUnitarioBase,i.totalOriginal,i.totalReequilibrado,i.totalComIndice])];
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(';')).join('\n')],{type:'text/csv;charset=utf-8'}));a.download='reequilibrio-contratual.csv';a.click()};
+$('resultado').scrollIntoView({behavior:'smooth'})}catch(err){$('erro').textContent=err.message}};
+</script>
+</body>
+</html>
