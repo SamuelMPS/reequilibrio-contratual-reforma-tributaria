@@ -108,4 +108,4 @@ Licença MIT no código; marca não licenciada (ver `NOTICE`).
 
 - **IN RFB 2.356/2026** (DOU 16/12/2026, ed. extra 236-C, vigência 01/01/2027): retenção na fonte é antecipação compensável (art. 131) e **nunca** deve ser somada à carga tributária. Implementação de referência em `motor-tributario-br` (`src/retencao-fonte.mjs`).
 - **Paridade:** quando o `motor-tributario-br` mudar, validar paridade pelos casos-ouro.
-- **ADIs 8.053/8.071:** referendo no STF deve ser conferido em fonte primária antes de consolidar premissa definitiva de jan/fev 2027.
+- **ADIs 8.053/8.071 (fato conferido em 2026-12-26):** referendo interrompido por pedido de destaque do min. Flávio Dino na sessão virtual de 21–22/12/2026; vai ao Plenário presencial, sem data. A decisão do relator segue com eficácia imediata (CBS/IBS/Seletivo em 01/03/2027; jan/fev 2027 sob o regime de 31/12/2026).
