@@ -102,3 +102,10 @@ correção fiscal só entra com fundamento e caso-ouro.
 
 Autor: Samuel Marques Pinheiro da Silva, auditor fiscal de tributos.
 Licença MIT no código; marca não licenciada (ver `NOTICE`).
+
+
+## Nota de limite — IN RFB 2.356/2026 e paridade (2026-12-26)
+
+- **IN RFB 2.356/2026** (DOU 16/12/2026, ed. extra 236-C, vigência 01/01/2027): retenção na fonte é antecipação compensável (art. 131) e **nunca** deve ser somada à carga tributária. Implementação de referência em `motor-tributario-br` (`src/retencao-fonte.mjs`).
+- **Paridade:** quando o `motor-tributario-br` mudar, validar paridade pelos casos-ouro.
+- **ADIs 8.053/8.071:** referendo no STF deve ser conferido em fonte primária antes de consolidar premissa definitiva de jan/fev 2027.
