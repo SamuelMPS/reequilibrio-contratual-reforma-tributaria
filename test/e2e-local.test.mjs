@@ -26,7 +26,7 @@ test('reequilíbrio pela API fecha o caso-ouro D09', async () => {
     body: JSON.stringify({ ano: 2027, mes: 3, contratantePublico: true, issPercent: 5,
       bdiOriginal: {}, bdiReequilibrado: {}, itens: [{ descricao: 'Obra', quantidade: 1, custoUnitarioBase: 147169.94 }] }) });
   assert.equal(r.status, 200);
-  assert.equal((await r.json()).valorGlobalReequilibrado, 156077.61);
+  assert.equal((await r.json()).valorGlobalReequilibrado, 156021.40); // 147.169,94 x 1,0601445 (6,331% sobre 95%)
 });
 
 test('rota inexistente é 404', async () => {

@@ -31,9 +31,11 @@ tributária efetiva, com créditos, não pela alíquota nominal.
    tributos por dentro declarados por quem usa e CBS/IBS por fora. Em
    contrato público de 2027, de março em diante, aplica CBS de 10,4%
    (referência de 10,5% da Resolução do Senado nº 61/2026 menos 0,1 p.p.)
-   com redutor de 39,7% nas compras da administração direta, autarquias
-   e fundações, inclusive importações (Ato Conjunto RFB/CGIBS nº 29/2026,
-   art. 6º), mais IBS de 0,1% (0,05% estadual + 0,05% municipal), fora da
+   com redutor uniforme de 39,7% sobre CBS, IBS estadual e IBS municipal
+   nas compras da administração direta, autarquias e fundações, inclusive
+   importações (Ato Conjunto RFB/CGIBS nº 29/2026, art. 6º), com
+   arredondamento ao milésimo de p.p. (art. 7º): CBS de 6,271% + IBS de
+   0,030% estadual + 0,030% municipal = 6,331% no caso geral, fora da
    base do ISS (LC 214/2025,
    art. 12, § 2º, V). Exceções declaradas do art. 472, parágrafo único
    (fornecedor do Simples/MEI, compra presencial com dispensa) ficam sem
@@ -78,10 +80,14 @@ tributária efetiva, com créditos, não pela alíquota nominal.
   confirma a CBS de referência de 10,5% para 2027 (aplicável a da lei
   específica do art. 466 do Decreto nº 12.955/2026 menos 0,1 p.p.; sem
   lei específica declarada, 10,4%), o IBS de 0,05% estadual + 0,05%
-  municipal e o redutor de 39,7% do art. 6º nas compras da administração
-  direta, autarquias e fundações, inclusive importações, com as exceções
-  do art. 442, § 1º, e cumulativo. Parâmetros em
-  `src/aliquotas-2027.mjs`; nenhum número anterior muda. Efeitos para
+  municipal e o redutor uniforme de 39,7% do art. 6º sobre CBS, IBS
+  estadual e IBS municipal nas compras da administração direta,
+  autarquias e fundações, inclusive importações, com as exceções do
+  art. 442, § 1º, cumulativo e com arredondamento ao milésimo de p.p.
+  dos valores calculados, inclusive intermediários (art. 7º): no caso
+  geral, CBS 10,4% × 0,603 = 6,2712% → 6,271% e IBS 0,05% × 0,603 =
+  0,03015% → 0,030% por parcela, total de 6,331%. Parâmetros em
+  `src/aliquotas-2027.mjs`. Efeitos para
   fatos geradores de 2027; o Ato não altera calendário, Simples, base,
   crédito nem enquadramento — reequilíbrio segue pela carga efetiva com
   créditos, não pela alíquota nominal.

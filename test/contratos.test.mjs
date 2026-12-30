@@ -5,10 +5,14 @@ import { calculateBdi, tributoPorForaContratoPublico, rebalanceContract, classif
 // Casos-ouro idênticos aos do motor-tributario-br (D09), fonte única da regra.
 test('D09 contrato público 2027: redutor 39,7% e ISS fora da base', () => {
   const pub = tributoPorForaContratoPublico({ ano: 2027, mes: 3, contratantePublico: true, issPercent: 5 });
-  assert.equal(pub.cbsPercent, 6.2712);
+  assert.equal(pub.cbsPercent, 6.271);
+  assert.equal(pub.ibsEstadualPercent, 0.03);
+  assert.equal(pub.ibsMunicipalPercent, 0.03);
+  assert.equal(pub.totalPercent, 6.331);
   const r = rebalanceContract({ ano: 2027, mes: 3, contratantePublico: true, issPercent: 5,
     bdiOriginal: {}, bdiReequilibrado: {}, itens: [{ descricao: 'Obra', quantidade: 1, custoUnitarioBase: 147169.94 }] });
-  assert.equal(r.valorGlobalReequilibrado, 156077.61);
+  // A mao: 147.169,94 x (1 + 6,331% x 0,95) = 147.169,94 x 1,0601445 = 156.021,40.
+  assert.equal(r.valorGlobalReequilibrado, 156021.40);
   const jan = tributoPorForaContratoPublico({ ano: 2027, mes: 1, contratantePublico: true, issPercent: 5 });
   assert.equal(jan.tPorFora, 0);
 });
@@ -63,11 +67,11 @@ test('carga efetiva: crédito não declarado para a conta', () => {
 
 test('comparação de carga: sinal decide pedido ou revisão de ofício', () => {
   const sobe = compararCargaEfetiva({ antes: { debitos: 3650, creditosAproveitaveis: 0, baseEconomica: 100000 },
-    depois: { debitos: 6371.2, creditosAproveitaveis: 0, baseEconomica: 100000 } });
+    depois: { debitos: 6331, creditosAproveitaveis: 0, baseEconomica: 100000 } }); // debito gov. geral: 6,331% de 100 mil
   assert.equal(sobe.sentido, 'aumento');
   assert.match(sobe.observacao, /pedido de reequilíbrio/);
   const desce = compararCargaEfetiva({ antes: { debitos: 9250, creditosAproveitaveis: 0, baseEconomica: 100000 },
-    depois: { debitos: 6371.2, creditosAproveitaveis: 4000, baseEconomica: 100000 } });
+    depois: { debitos: 6331, creditosAproveitaveis: 4000, baseEconomica: 100000 } });
   assert.equal(desce.sentido, 'reducao');
   assert.match(desce.observacao, /revisão de ofício/);
 });

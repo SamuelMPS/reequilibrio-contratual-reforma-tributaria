@@ -14,4 +14,4 @@ console.log(r.observacoesLegais);
 
 console.log(compararCargaEfetiva({
   antes: { debitos: 8650, creditosAproveitaveis: 0, baseEconomica: 100000 },
-  depois: { debitos: 6371.2, creditosAproveitaveis: 2000, baseEconomica: 100000 } }));
+  depois: { debitos: 6331, creditosAproveitaveis: 2000, baseEconomica: 100000 } })); // débito: 6,331% de 100 mil (compra pública geral)
