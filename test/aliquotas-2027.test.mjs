@@ -2,7 +2,8 @@
 // sobre base de R$ 100.000,00, conferidos contra o motor (não o contrário).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ALIQUOTAS_2027_ATO29, FONTE_ATO_CONJUNTO_29_2026, aliquotaAgregada2027,
+import { ALIQUOTAS_2027_ATO29, FONTE_ATO_CONJUNTO_29_2026,
+  LIMITE_BASE_IMPORTACAO_SEGUROS_FINANCEIRO, aliquotaAgregada2027,
   ajustarAliquotaDiferenciada2027, arredondarMilesimoPp, cbsAplicavel2027,
   combustiveis2027, ibs2027, redutorComprasPublicas2027 } from '../src/aliquotas-2027.mjs';
 import { tributoPorForaContratoPublico, cargaTributariaEfetiva } from '../src/contratos.mjs';
@@ -76,6 +77,15 @@ test('redutor art. 6º/7º: CBS 6,271% + IBS 0,030% + 0,030% = 6,331%; importaç
   assert.equal(gov.totalFinalPercent, 6.331);
   assert.equal(100000 * gov.totalFinalPercent / 100, 6331);
   assert.equal(redutorComprasPublicas2027({ contratanteTipo: 'fundacao', importacao: true }).totalFinalPercent, 6.331);
+  // Importação declarada: mesmo redutor, com o limite de base escrito
+  // (Atos 19, 14 e 23 não modelados; entrada declarada).
+  const imp = redutorComprasPublicas2027({ contratanteTipo: 'fundacao', importacao: true });
+  assert.match(imp.premissa, /nº 19\/2026/);
+  assert.match(imp.premissa, /nº 14\/2026/);
+  assert.match(imp.premissa, /nº 23\/2026/);
+  assert.match(imp.premissa, /não são modeladas aqui; base, valores e percentuais de entrada são declarados/);
+  assert.equal(LIMITE_BASE_IMPORTACAO_SEGUROS_FINANCEIRO.includes('não são modeladas'), true);
+  assert.doesNotMatch(gov.premissa, /não são modeladas/);
   const exc = redutorComprasPublicas2027({ contratanteTipo: 'administracao_direta', excecaoArt442Par1: true });
   assert.equal(exc.cbsFinalPercent, 10.4);
   assert.equal(exc.ibsFinalPercent, 0.1);

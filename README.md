@@ -72,6 +72,16 @@ tributária efetiva, com créditos, não pela alíquota nominal.
   crédito presumido de 2027 (item 4) só é calculado com enquadramento
   declarado, não decide se ele cabe no caso concreto e não é lançado
   automaticamente na carga efetiva.
+- **Base de importação, margem financeira importada e base de seguros
+  não são modeladas.** O redutor de 39,7% alcança importações, mas a
+  composição da base de importação de bens materiais (Ato Conjunto
+  RFB/CGIBS nº 19/2026), a margem presumida na importação de serviços
+  financeiros remunerados por margem (Ato Conjunto RFB/CGIBS
+  nº 14/2026) e a base de seguros com receitas financeiras de ativos
+  garantidores de provisões técnicas (Ato Conjunto RFB/CGIBS
+  nº 23/2026) ficam fora desta conta: base, valores e percentuais de
+  entrada são declarados por quem usa, e o resultado de importação
+  declarada traz esse limite escrito.
 - **Redutor de compras públicas só está fixado para 2027.** Para outro
   ano, o percentual por fora informado é estimativa declarada, e o
   resultado diz isso.

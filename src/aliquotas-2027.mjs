@@ -148,6 +148,11 @@ export function combustiveis2027({ valorOperacaoMonofasica, cbsPercent = null, l
 
 const CONTRATANTES_REDUTOR = ['administracao_direta', 'autarquia', 'fundacao'];
 
+// Escopo é contrato administrativo: o redutor do art. 6º alcança
+// importações, mas a base dessas operações não é composta aqui.
+export const LIMITE_BASE_IMPORTACAO_SEGUROS_FINANCEIRO =
+  'Limite: a composição da base de importação de bens materiais (Ato Conjunto RFB/CGIBS nº 19/2026), a margem presumida na importação de serviços financeiros remunerados por margem (Ato Conjunto RFB/CGIBS nº 14/2026) e a base de seguros com receitas financeiras de ativos garantidores de provisões técnicas (Ato Conjunto RFB/CGIBS nº 23/2026) não são modeladas aqui; base, valores e percentuais de entrada são declarados por quem usa.';
+
 // Art. 6º: redutor uniforme de 39,7% sobre CBS, IBS estadual e IBS
 // municipal nas compras da administração direta, autarquias e fundações,
 // inclusive importações, exceções do art. 442, § 1º, cumulativo com outra
@@ -185,10 +190,11 @@ export function redutorComprasPublicas2027({ cbsPercent = null, leiEspecificaPer
     totalFinalPercent: arredondarMilesimoPp(cbsFinal + ibsFinal),
     importacao: importacao === true,
     excecaoArt442Par1: excecaoArt442Par1 === true, contratanteTipo,
-    premissa: aplica
+    premissa: (aplica
       ? `Redutor uniforme de 39,7% do art. 6º sobre CBS, IBS estadual e IBS municipal${importacao ? ', inclusive por ser importação declarada' : ''}${outra > 0 ? `, cumulativo com outra redução declarada de ${outra}% nas três parcelas` : ''}; arredondamento ao milésimo de p.p. (art. 7º).`
       : excecaoArt442Par1 === true
         ? 'Exceção do art. 442, § 1º, declarada: sem o redutor de 39,7% do art. 6º sobre CBS e IBS.'
-        : 'Contratante declarado fora da administração direta, autarquias e fundações: sem o redutor de 39,7% do art. 6º sobre CBS e IBS.',
+        : 'Contratante declarado fora da administração direta, autarquias e fundações: sem o redutor de 39,7% do art. 6º sobre CBS e IBS.')
+      + (importacao ? ` ${LIMITE_BASE_IMPORTACAO_SEGUROS_FINANCEIRO}` : ''),
     fonte: FONTE_ATO_CONJUNTO_29_2026 };
 }
