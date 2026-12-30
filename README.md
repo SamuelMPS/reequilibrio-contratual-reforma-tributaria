@@ -82,6 +82,30 @@ tributária efetiva, com créditos, não pela alíquota nominal.
   nº 23/2026) ficam fora desta conta: base, valores e percentuais de
   entrada são declarados por quem usa, e o resultado de importação
   declarada traz esse limite escrito.
+- **Documento fiscal e recolhimento não são modelados** (Atos
+  Conjuntos RFB/CGIBS nº 12, 15 e 27/2026 e Atos Técnicos Conjuntos
+  nº 15, 16 e 17/2026): não emite documento, não valida XML/leiaute e
+  não usa a NT SE/CGNFS-e nº 008 v1.03 da NFS-e (Ato Técnico
+  nº 15/2026), a NT 2025.002-RTC v1.61 da NF-e modelo 55/NFC-e
+  modelo 65 (Ato Técnico nº 16/2026) nem os manuais/OpenAPI do split
+  payment (Ato Técnico nº 17/2026: Guia Introdutório 1.0.0, Manual de
+  Integração e Documento OpenAPI 1.2.0, Manual de Operações, de
+  Segurança e de Tempos 1.1.0). Também não cobre emissão, eventos ou
+  cancelamento dos 18 documentos fiscais eletrônicos do Ato nº 12/2026
+  (208 artigos, da NF-e modelo 55 à NF-e ABI modelo 77, com DeRE).
+  Pelo Ato nº 27/2026, que altera o Ato nº 4/2026, a obrigatoriedade
+  de DF-e começa em **01/03/2027** nos fornecimentos de bens
+  imateriais fora da lista da LC 116/2003 e sem incidência de ICMS, na
+  cobrança de taxas e receitas pelo condomínio edilício, nas locações
+  de bens móveis e nas locações, cessões onerosas e arrendamentos de
+  bens imóveis (ressalvada a alínea "d" do Ato nº 4/2026) e para o
+  Simples Nacional não optante pelo regime regular — inclusive quando
+  a contratada é do Simples. O recolhimento transitório de janeiro a
+  outubro de 2027 do Ato nº 15/2026 (saldo estimado e saldo a
+  recolher, com prazos próprios) não é calculado: resultado de
+  janeiro/fevereiro de 2027 é de carga/regime, não de vencimento nem
+  de documento. A nota acompanha o resultado de 2027 na tela, na
+  impressão/PDF e no CSV.
 - **Redutor de compras públicas só está fixado para 2027.** Para outro
   ano, o percentual por fora informado é estimativa declarada, e o
   resultado diz isso.
