@@ -47,6 +47,18 @@ tributária efetiva, com créditos, não pela alíquota nominal.
    variação e a consequência processual — pedido da contratada se a
    carga sobe, revisão de ofício se desce. Crédito não declarado para a
    conta; crédito zero se declara zero.
+4. **Calcula o crédito presumido de 2027 do adquirente** quando o
+   enquadramento é declarado: TAC/MEI (Portaria nº 16/2026: CBS de
+   4,48% e IBS de 0,054%) ou produtor rural por grupo (Portaria
+   nº 17/2026: grupo 1, 2,32%/0,022%; grupo 2, 2,59%/0,025%; grupo 3,
+   4,36%/0,040%; grupo 4, 4,08%/0,038%; integrado, 1,58%/0,015%; regra
+   geral, 3,12%/0,029%), pela fórmula CP = (VO × C) ÷ (1 + C) por
+   tributo. Sem declaração, não calcula; ano fora de 2027, não calcula.
+   O resultado não preenche os créditos da carga efetiva
+   automaticamente: só entra se declarado e comprovado, lançado
+   manualmente por quem usa. Exemplos sobre R$ 10.000: TAC/MEI gera CBS
+   de R$ 428,79 e IBS de R$ 5,40; produtor rural grupo 3 gera CBS de
+   R$ 417,78 e IBS de R$ 4,00.
 
 ## O que não faz — limites
 
@@ -56,7 +68,10 @@ tributária efetiva, com créditos, não pela alíquota nominal.
   causa declarada e calcula; não julga.
 - **Não apura crédito por você.** Crédito aproveitável, estoque, regime
   da contratada e repasse entram declarados. Crédito perdido por omissão
-  da contratada não é transferido à Administração por esta conta.
+  da contratada não é transferido à Administração por esta conta. O
+  crédito presumido de 2027 (item 4) só é calculado com enquadramento
+  declarado, não decide se ele cabe no caso concreto e não é lançado
+  automaticamente na carga efetiva.
 - **Redutor de compras públicas só está fixado para 2027.** Para outro
   ano, o percentual por fora informado é estimativa declarada, e o
   resultado diz isso.
@@ -72,6 +87,11 @@ tributária efetiva, com créditos, não pela alíquota nominal.
 ## Fundamento e fontes
 
 - Lei 14.133/2021, arts. 92, 124, II, "d", 134, 135 e 136.
+- Portarias nº 16/2026 (crédito presumido de TAC/MEI em 2027: CBS de
+  4,48% e IBS de 0,054%) e nº 17/2026 (produtor rural em 2027, por
+  grupo — percentuais no item 4), com CP = (VO × C) ÷ (1 + C) por
+  tributo, crédito do adquirente. Parâmetros em
+  `src/credito-presumido-2027.mjs`.
 - LC 214/2025, arts. 12, § 2º, V, 347, 373 a 377 e 472.
 - Resolução do Senado nº 61/2026: CBS de referência de 10,5% para 2027
   e redutor de 39,7% nas compras públicas.

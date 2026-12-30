@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { rebalanceContract, classificarInstrumento, compararCargaEfetiva } from './contratos.mjs';
+import { calcularCreditoPresumido2027 } from './credito-presumido-2027.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(here, '..', 'public');
@@ -56,6 +57,10 @@ export function createAppServer() {
       }
       if (req.method === 'POST' && url.pathname === '/api/carga-efetiva') {
         json(res, 200, compararCargaEfetiva(await readJson(req)));
+        return;
+      }
+      if (req.method === 'POST' && url.pathname === '/api/credito-presumido-2027') {
+        json(res, 200, calcularCreditoPresumido2027(await readJson(req)));
         return;
       }
       json(res, 404, { erro: 'Rota não encontrada.' });

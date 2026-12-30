@@ -76,6 +76,25 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600}.check{flex-direc
 </div>
 <div class="row"><button id="btnCarga" type="button">Comparar carga efetiva</button></div>
 <div id="carga" aria-live="polite"></div>
+
+<h2 style="margin-top:20px">Crédito presumido de 2027 do adquirente (TAC/MEI e produtor rural)</h2>
+<p class="hint">Percentuais de 2027 das Portarias nº 16/2026 (TAC/MEI: CBS 4,48% e IBS 0,054%) e nº 17/2026 (produtor rural, por grupo). Fórmula por tributo: CP = (valor da operação × percentual) ÷ (1 + percentual). Enquadramento não é presumido: sem declaração, não calcula. O resultado <strong>não</strong> preenche os créditos acima automaticamente — só entra na carga efetiva se declarado e comprovado; confira e lance manualmente.</p>
+<div class="grid">
+<div class="field"><label for="cpValor">Valor da operação (R$)</label><input id="cpValor" inputmode="decimal"></div>
+<div class="field"><label for="cpEnquadramento">Enquadramento declarado</label>
+<select id="cpEnquadramento">
+<option value="" selected>Não declarado — não calcula</option>
+<option value="tac_mei">Transportador autônomo de carga (TAC) / MEI</option>
+<option value="rural_grupo_1">Produtor rural — grupo 1</option>
+<option value="rural_grupo_2">Produtor rural — grupo 2</option>
+<option value="rural_grupo_3">Produtor rural — grupo 3</option>
+<option value="rural_grupo_4">Produtor rural — grupo 4</option>
+<option value="rural_integrado">Produtor rural integrado</option>
+<option value="rural_geral">Produtor rural — regra geral</option>
+</select></div>
+</div>
+<div class="row"><button id="btnCreditoPresumido" type="button">Calcular crédito presumido de 2027</button></div>
+<div id="creditoPresumido" aria-live="polite"></div>
 </section>
 
 <div id="erro" class="erro" aria-live="polite"></div>
@@ -101,6 +120,13 @@ $('btnInstrumento').onclick=async()=>{try{$('erro').textContent='';const d=await
 $('instrumento').innerHTML=`<p><strong>${d.rotulo}</strong> — ${d.fundamento}</p><p class="hint">${d.observacao}</p>`}catch(e){$('erro').textContent=e.message}};
 $('btnCarga').onclick=async()=>{try{$('erro').textContent='';const d=await post('/api/carga-efetiva',{antes:{debitos:num($('debAntes').value),creditosAproveitaveis:num($('credAntes').value),baseEconomica:num($('baseAntes').value)},depois:{debitos:num($('debDepois').value),creditosAproveitaveis:num($('credDepois').value),baseEconomica:num($('baseDepois').value)}});
 $('carga').innerHTML=`<div class="kpis"><div class="kpi"><span>Carga efetiva antes</span><b>${pct(d.antes.cargaEfetivaPercent)}</b></div><div class="kpi"><span>Carga efetiva depois</span><b>${pct(d.depois.cargaEfetivaPercent)}</b></div><div class="kpi"><span>Variação</span><b>${pct(d.variacaoPontosPercentuais)}</b></div></div><p class="hint">${d.observacao}</p>`}catch(e){$('erro').textContent=e.message}};
+const pct3=v=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:3,maximumFractionDigits:3})+'%';
+$('btnCreditoPresumido').onclick=async()=>{try{$('erro').textContent='';const d=await post('/api/credito-presumido-2027',{valorOperacao:num($('cpValor').value),enquadramentoDeclarado:$('cpEnquadramento').value,ano:2027});
+if(!d.calculado){$('creditoPresumido').innerHTML=`<p class="hint">${d.observacoes.join(' ')}</p>`;return}
+$('creditoPresumido').innerHTML=`<div class="kpis"><div class="kpi"><span>Crédito presumido de CBS (${pct3(d.percentuais.cbsPercent)})</span><b>${brl(d.creditoPresumidoCbs)}</b></div><div class="kpi"><span>Crédito presumido de IBS (${pct3(d.percentuais.ibsPercent)})</span><b>${brl(d.creditoPresumidoIbs)}</b></div><div class="kpi"><span>Total do adquirente</span><b>${brl(d.creditoPresumidoTotal)}</b></div></div>
+<p class="hint"><strong>${d.rotulo}</strong> — ${d.fonte} Fórmula: ${d.formula}.</p>
+<table><thead><tr><th>Memória de cálculo</th><th>Fórmula</th><th class="n">Resultado</th></tr></thead><tbody>${d.memoriaCalculo.map(m=>`<tr><td>${m.label}</td><td>${m.formula}</td><td class="n">${brl(m.valor)}</td></tr>`).join('')}</tbody></table>
+<ul>${d.observacoes.map(o=>`<li>${o}</li>`).join('')}</ul>`}catch(e){$('erro').textContent=e.message}};
 let ultimo=null;
 $('form').onsubmit=async e=>{e.preventDefault();try{$('erro').textContent='';
 const bdi={};for(const[k]of bdiCampos)bdi[k]=(num($('bdi-'+k).value)??0)/100;
