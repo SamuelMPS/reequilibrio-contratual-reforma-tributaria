@@ -1,4 +1,4 @@
-# reequilibrio-contratual-reforma-tributaria
+# Reequilíbrio contratual na Reforma Tributária
 
 Aplicação local e gratuita para repactuação, reajuste e reequilíbrio de
 contratos administrativos na transição da Reforma Tributária. Roda na sua
@@ -17,6 +17,16 @@ tributária efetiva, com créditos, não pela alíquota nominal.
 > nem fiscal**, não decide elegibilidade nem substitui a leitura do
 > contrato e da legislação vigente. Sem garantia, nos termos da licença
 > MIT. Manutenção por hobby, sem suporte.
+
+| | |
+|---|---|
+| **Faz** | Classifica o instrumento pela causa declarada; reequilibra pelo BDI com CBS/IBS por fora; compara a carga efetiva antes e depois; calcula o crédito presumido de 2027 com enquadramento declarado. |
+| **Não faz** | Não decide elegibilidade, não apura crédito, não emite nem valida documento fiscal e não modela base de importação, margem financeira importada nem base de seguros (detalhe em [limites](#o-que-não-faz--limites)). |
+| **Roda** | Local, com Node ≥ 20 e `npm start`. Sem conta, sem banco, sem rede externa; nada fica salvo. |
+
+**Índice:** [O que faz](#o-que-faz) · [O que não faz — limites](#o-que-não-faz--limites) ·
+[Fluxo e módulos](#fluxo-e-módulos) · [Fundamento e fontes](#fundamento-e-fontes) ·
+[Como rodar](#como-rodar) · [Como atualizar](#como-atualizar) · [Estado](#estado)
 
 ## O que faz
 
@@ -118,6 +128,63 @@ tributária efetiva, com créditos, não pela alíquota nominal.
 - **Efeito indireto** de preço de fornecedor não entra na conta de
   primeira ordem dos arts. 373 a 376.
 
+## Fluxo e módulos
+
+```mermaid
+flowchart TD
+  A["Tela — public/index.html<br/>usuário declara causa, BDI, itens,<br/>créditos e enquadramento"] --> B["src/server.mjs<br/>loopback, rotas /api/*"]
+  B --> C["src/contratos.mjs<br/>instrumento, BDI, reequilíbrio,<br/>carga efetiva, vigência jan–fev/2027"]
+  B --> D["src/credito-presumido-2027.mjs<br/>TAC/MEI e produtor rural<br/>(Portarias nº 16 e 17/2026)"]
+  C --> E["src/aliquotas-2027.mjs<br/>CBS/IBS e redutor de 39,7%<br/>(Ato Conjunto nº 29/2026)"]
+  C --> F["Resultado na tela<br/>memória de cálculo +<br/>observações de limite"]
+  D --> F
+  F --> G["CSV"]
+  F --> H["Imprimir / PDF"]
+```
+
+Como uma operação atravessa o sistema:
+
+1. **Instrumento.** Na seção 1 da tela, o usuário declara a causa da
+   variação e, quando cabível, dedicação exclusiva ou índice previsto no
+   contrato. `classificarInstrumento` (`src/contratos.mjs`, rota
+   `/api/instrumento`) responde repactuação, reajuste, reequilíbrio ou
+   "não confirmado" — sem a declaração exigida, não chuta.
+2. **Reequilíbrio.** Na seção 2, declara tributos por dentro (original e
+   remanescente), ano e mês da competência, ISS, tipo de contratante,
+   exceção Simples/MEI, índice de reajuste e os itens (quantidade e custo
+   base). `rebalanceContract` (rota `/api/reequilibrio`) calcula o BDI
+   original e o reequilibrado; o CBS/IBS por fora de contrato público de
+   2027 vem de `tributoPorForaContratoPublico` com os parâmetros de
+   `src/aliquotas-2027.mjs`. Janeiro e fevereiro de 2027 mantêm o regime
+   anterior (`VIGENCIA_REFORMA`, em `src/contratos.mjs`).
+3. **Carga efetiva.** Na seção 3, declara débitos, créditos aproveitáveis
+   e base econômica, antes e depois. `compararCargaEfetiva` (rota
+   `/api/carga-efetiva`) para sem a declaração de crédito: crédito zero
+   se declara zero.
+4. **Crédito presumido.** Ainda na seção 3, declara valor da operação e
+   enquadramento (TAC/MEI ou grupo rural). `calcularCreditoPresumido2027`
+   (rota `/api/credito-presumido-2027`) não calcula sem enquadramento e
+   não lança o resultado na carga efetiva: quem usa confere e lança
+   manualmente, se declarado e comprovado.
+5. **Saída e limite.** O resultado sai na tela com memória de cálculo e
+   observações legais — é nelas que os limites acima são declarados,
+   inclusive a nota de documento fiscal e recolhimento e o limite de
+   base de importação, margem financeira e seguros. O CSV
+   (`reequilibrio-contratual.csv`) leva itens e observações; imprimir/PDF
+   leva o resultado como está na tela. Nada é salvo no servidor.
+
+Onde cada regra mora:
+
+| Arquivo | O que contém |
+|---|---|
+| `public/index.html` | Tela única: declarações do usuário, resultado, CSV e impressão. |
+| `src/server.mjs` | Servidor local (só loopback) e rotas `/api/instrumento`, `/api/reequilibrio`, `/api/carga-efetiva`, `/api/credito-presumido-2027` e `/api/health`. |
+| `src/contratos.mjs` | Instrumento, BDI, tributo por fora, reequilíbrio, carga efetiva, vigência de jan–fev/2027 e notas de limite. Réplica do `motor-tributario-br` (ver `NOTICE`). |
+| `src/aliquotas-2027.mjs` | Parâmetros de 2027 do Ato Conjunto nº 29/2026: CBS, IBS, redutor de compras públicas, agregadas e limite de importação/seguros/financeiro. |
+| `src/credito-presumido-2027.mjs` | Percentuais e enquadramentos das Portarias nº 16 e 17/2026. |
+| `exemplos/caso-sintetico.mjs` | Caso fictício para conferir a instalação (`npm run exemplo`). |
+| `test/*.test.mjs` | Casos-ouro e notas de limite, um arquivo por módulo, mais o teste local de ponta a ponta. |
+
 ## Fundamento e fontes
 
 - Lei 14.133/2021, arts. 92, 124, II, "d", 134, 135 e 136.
@@ -167,6 +234,50 @@ npm run exemplo
 O servidor ouve apenas no loopback e recusa `HOST` externo. Nada é
 salvo: fechar a página apaga o que foi digitado. Para guardar o
 resultado, baixe o CSV ou imprima em PDF.
+
+## Como atualizar
+
+Para trocar alíquota ou parâmetro quando sair norma nova:
+
+1. **Fonte primária primeiro.** Leia o ato no DOU ou no CGIBS e anote
+   número, data, vigência e o que ele não altera. Notícia não vira regra.
+2. **Mexa na constante do parâmetro**, não espalhe número pela tela:
+   - CBS/IBS, redutor ou agregada de 2027: `ALIQUOTAS_2027_ATO29` e
+     `FONTE_ATO_CONJUNTO_29_2026` em `src/aliquotas-2027.mjs`.
+   - Crédito presumido: `ENQUADRAMENTOS_CREDITO_PRESUMIDO_2027` em
+     `src/credito-presumido-2027.mjs`, com a fonte de cada enquadramento.
+   - Vigência de jan–fev/2027: `VIGENCIA_REFORMA` em
+     `src/contratos.mjs`.
+   - Regra de BDI, instrumento ou carga efetiva: a fonte única é o
+     `motor-tributario-br`; altere lá e ressincronize `src/contratos.mjs`
+     (ver `NOTICE`), sem criar uma segunda verdade aqui.
+   - Não há arquivo de dados versionado neste repositório: parâmetro mora
+     em constante nomeada por ano e ato, com a fonte no cabeçalho do
+     arquivo. Ano novo, constante nova no mesmo padrão — não sobrescreva
+     o parâmetro do ano anterior se ele ainda vale para fato gerador
+     daquele ano.
+3. **Recalcule um exemplo à mão** a partir da norma, antes de confiar no
+   código — por exemplo, o total de compra pública (CBS 10,4% × 0,603 =
+   6,271%; IBS 0,05% × 0,603 = 0,030% por parcela; total 6,331%) e o
+   crédito presumido sobre R$ 10.000 do item 4 de "O que faz". O exemplo
+   conferido vira caso-ouro no teste do módulo
+   (`test/aliquotas-2027.test.mjs`, `test/credito-presumido-2027.test.mjs`
+   ou `test/contratos.test.mjs`).
+4. **Atualize a documentação no mesmo commit:** fundamento, limites e
+   exemplos deste README; se a nota de limite mudar, mude o mesmo trecho
+   na tela (`public/index.html`) — `test/documento-fiscal-notas-limite.test.mjs`
+   confere que README, tela e CSV declaram o mesmo limite.
+5. **Rode os testes e confira a tela:**
+
+   ```bash
+   npm test          # casos-ouro, sem rede
+   npm run exemplo   # caso sintético
+   npm start         # http://127.0.0.1:4173 — resultado, CSV e impressão
+   ```
+
+6. **Publique:** confira o diff (`git diff`), commit e push na `main`.
+   Não há deploy configurado neste repositório: publicar é o push, e
+   quem usa roda local a partir do código.
 
 ## Estado
 
