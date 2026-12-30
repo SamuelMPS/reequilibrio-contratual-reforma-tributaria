@@ -32,7 +32,9 @@ tributária efetiva, com créditos, não pela alíquota nominal.
    contrato público de 2027, de março em diante, aplica CBS de 10,4%
    (referência de 10,5% da Resolução do Senado nº 61/2026 menos 0,1 p.p.)
    com redutor de 39,7% nas compras da administração direta, autarquias
-   e fundações, mais IBS de 0,1%, fora da base do ISS (LC 214/2025,
+   e fundações, inclusive importações (Ato Conjunto RFB/CGIBS nº 29/2026,
+   art. 6º), mais IBS de 0,1% (0,05% estadual + 0,05% municipal), fora da
+   base do ISS (LC 214/2025,
    art. 12, § 2º, V). Exceções declaradas do art. 472, parágrafo único
    (fornecedor do Simples/MEI, compra presencial com dispensa) ficam sem
    redutor, e isso sai escrito no resultado. Janeiro e fevereiro de
@@ -71,6 +73,18 @@ tributária efetiva, com créditos, não pela alíquota nominal.
 - LC 214/2025, arts. 12, § 2º, V, 347, 373 a 377 e 472.
 - Resolução do Senado nº 61/2026: CBS de referência de 10,5% para 2027
   e redutor de 39,7% nas compras públicas.
+- Ato Conjunto RFB/CGIBS nº 29, de 29/12/2026 (PDF oficial do CGIBS:
+  https://cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf):
+  confirma a CBS de referência de 10,5% para 2027 (aplicável a da lei
+  específica do art. 466 do Decreto nº 12.955/2026 menos 0,1 p.p.; sem
+  lei específica declarada, 10,4%), o IBS de 0,05% estadual + 0,05%
+  municipal e o redutor de 39,7% do art. 6º nas compras da administração
+  direta, autarquias e fundações, inclusive importações, com as exceções
+  do art. 442, § 1º, e cumulativo. Parâmetros em
+  `src/aliquotas-2027.mjs`; nenhum número anterior muda. Efeitos para
+  fatos geradores de 2027; o Ato não altera calendário, Simples, base,
+  crédito nem enquadramento — reequilíbrio segue pela carga efetiva com
+  créditos, não pela alíquota nominal.
 - Vigência: janeiro e fevereiro de 2027 no regime anterior; tributos
   novos de 01/03/2027 (ADIs 8.053/8.071, homologação de acordo em
   21/12/2026, *ad referendum* do Plenário do STF até 22/12/2026). Se o

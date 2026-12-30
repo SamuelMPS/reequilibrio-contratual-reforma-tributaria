@@ -4,6 +4,14 @@
 // rebalanceContract de SamuelMPS/motor-tributario-br (MIT, mesmo autor),
 // com os mesmos casos-ouro D09. Fonte única da regra: o motor. Se o motor
 // mudar, este arquivo deve ser ressincronizado e os casos-ouro, refeitos.
+// Parâmetros de 2027 parametrizados em aliquotas-2027.mjs conforme o Ato
+// Conjunto RFB/CGIBS nº 29, de 29/12/2026 (fonte primária citada lá), que
+// CONFIRMA a CBS de referência de 10,5% (aplicável 10,4% sem lei específica
+// declarada) e o redutor de 39,7% já usados aqui: nenhum número do caso-ouro
+// D09 muda. Fórmula do BDI (Acórdão TCU 2622/2013) intocada.
+import { ALIQUOTAS_2027_ATO29, FONTE_ATO_CONJUNTO_29_2026, ibs2027,
+  redutorComprasPublicas2027 } from './aliquotas-2027.mjs';
+export { ALIQUOTAS_2027_ATO29, FONTE_ATO_CONJUNTO_29_2026 } from './aliquotas-2027.mjs';
 
 export function toNum(v, fallback = 0) {
   if (v === null || v === undefined || v === '') return fallback;
@@ -82,24 +90,40 @@ export function calculateBdi(c = {}) {
 }
 
 // D09: tributo por fora em contrato público de 2027 (a partir de março):
-// CBS padrão 10,4% (referência 10,5% da Res. Senado 61/2026 − 0,1 p.p.) com
-// redutor de 39,7% (art. 2º) = 6,2712%, mais IBS-teste de 0,1%, sobre a base
-// SEM o ISS (LC 214/2025, art. 12, § 2º, V). Exceções do art. 472, parágrafo
-// único (Simples/MEI, compra presencial com dispensa): sem redutor.
-export function tributoPorForaContratoPublico({ ano = 2027, mes = null, contratantePublico = false, fornecedorSimplesMei = false, compraPresencialDispensa = false, issPercent = 0 } = {}) {
+// CBS padrão 10,4% (referência 10,5% − 0,1 p.p.; Ato Conjunto RFB/CGIBS
+// nº 29/2026, que confirma a Resolução do Senado nº 61/2026) com redutor
+// de 39,7% do art. 6º do Ato (administração direta, autarquias e fundações,
+// inclusive importações; exceções do art. 442, § 1º; cumulativo) = 6,2712%,
+// mais IBS de 0,1% (0,05% + 0,05%), sobre a base SEM o ISS (LC 214/2025,
+// art. 12, § 2º, V). Exceções do art. 472, parágrafo único (Simples/MEI,
+// compra presencial com dispensa): sem redutor. Premissa declarada:
+// contratantePublico=true significa administração direta, autarquia ou
+// fundação, salvo contratanteTipo declarado em contrário. O Ato não altera
+// calendário, Simples, base, crédito nem enquadramento; reequilíbrio segue
+// pela carga efetiva com créditos, não pela alíquota nominal.
+export function tributoPorForaContratoPublico({ ano = 2027, mes = null, contratantePublico = false, fornecedorSimplesMei = false, compraPresencialDispensa = false, issPercent = 0,
+  contratanteTipo = null, importacao = false, excecaoArt442Par1 = false, leiEspecificaCbsPercent = null, outraReducaoPercent = 0 } = {}) {
   const a = Math.round(toNum(ano, 2027));
   if (!contratantePublico) return null;
-  if (isJanFev2027(a, mes)) return { tPorFora: 0, cbsPercent: 0, ibsPercent: 0, redutorPercent: 0, aviso: AVISO_JAN_FEV_2027 };
-  if (a !== 2027) return { tPorFora: null, aviso: `Redutor de compras públicas fixado só para 2027 (Resolução do Senado nº 61/2026); para ${a} o percentual por fora informado é estimativa declarada.` };
-  const excecao = fornecedorSimplesMei || compraPresencialDispensa;
-  const cbsPercent = excecao ? 10.4 : roundMoney(10.4 * (1 - 0.397) * 10000) / 10000;
-  const ibsPercent = 0.1;
+  if (isJanFev2027(a, mes)) return { tPorFora: 0, cbsPercent: 0, ibsPercent: 0, redutorPercent: 0, aviso: AVISO_JAN_FEV_2027, fonte: FONTE_ATO_CONJUNTO_29_2026 };
+  if (a !== 2027) return { tPorFora: null, aviso: `Redutor de compras públicas fixado só para 2027 (Resolução do Senado nº 61/2026; Ato Conjunto RFB/CGIBS nº 29/2026); para ${a} o percentual por fora informado é estimativa declarada.` };
+  const excecao472 = fornecedorSimplesMei || compraPresencialDispensa;
+  const red = redutorComprasPublicas2027({ leiEspecificaPercent: leiEspecificaCbsPercent, contratanteTipo,
+    importacao, excecaoArt442Par1: excecaoArt442Par1 || excecao472, outraReducaoPercent });
+  const cbsPercent = red.cbsFinalPercent;
+  const ibsPercent = ibs2027().ibsTotalPercent;
   const iss = clamp(issPercent, 0, 100);
   const tPorFora = ((cbsPercent + ibsPercent) / 100) * (1 - iss / 100);
-  return { tPorFora, cbsPercent, ibsPercent, redutorPercent: excecao ? 0 : 39.7, issPercent: iss,
-    aviso: excecao
-      ? 'Contrato público de 2027 sem o redutor de 39,7% por exceção declarada (fornecedor do Simples/MEI ou compra presencial com dispensa, art. 472, parágrafo único, da LC 214/2025); CBS cheia de 10,4% + IBS de 0,1%, fora da base do ISS.'
-      : `Contrato público de 2027: CBS de 10,4% com redutor de 39,7% (Resolução do Senado nº 61/2026, art. 2º) = ${cbsPercent}%, mais IBS de 0,1%, sobre a base sem o ISS de ${iss}% (LC 214/2025, art. 12, § 2º, V). Reequilíbrio exige prova da carga efetiva, incluindo créditos (arts. 373 a 377).` };
+  const semRedutor = red.redutorPercent === 0;
+  return { tPorFora, cbsPercent, cbsBasePercent: red.cbsBasePercent, ibsPercent,
+    ibsEstadualPercent: ALIQUOTAS_2027_ATO29.ibsEstadualPercent, ibsMunicipalPercent: ALIQUOTAS_2027_ATO29.ibsMunicipalPercent,
+    redutorPercent: red.redutorPercent, outraReducaoPercent: red.outraReducaoPercent, issPercent: iss,
+    premissa: red.premissa, fonte: FONTE_ATO_CONJUNTO_29_2026,
+    aviso: excecao472
+      ? `Contrato público de 2027 sem o redutor de 39,7% por exceção declarada (fornecedor do Simples/MEI ou compra presencial com dispensa, art. 472, parágrafo único, da LC 214/2025); CBS de ${cbsPercent}% + IBS de 0,1% (0,05% estadual + 0,05% municipal), fora da base do ISS. Fonte das alíquotas: Ato Conjunto RFB/CGIBS nº 29/2026.`
+      : semRedutor
+        ? `Contrato público de 2027 sem o redutor de 39,7%: ${red.premissa} CBS de ${cbsPercent}% + IBS de 0,1% (0,05% estadual + 0,05% municipal), fora da base do ISS. Fonte das alíquotas: Ato Conjunto RFB/CGIBS nº 29/2026. Reequilíbrio exige prova da carga efetiva, incluindo créditos (arts. 373 a 377).`
+        : `Contrato público de 2027: CBS de ${red.cbsBasePercent}% com redutor de 39,7% (Ato Conjunto RFB/CGIBS nº 29/2026, art. 6º; Resolução do Senado nº 61/2026) = ${cbsPercent}%, mais IBS de 0,1% (0,05% estadual + 0,05% municipal), sobre a base sem o ISS de ${iss}% (LC 214/2025, art. 12, § 2º, V). ${red.premissa} Reequilíbrio exige prova da carga efetiva, incluindo créditos (arts. 373 a 377).` };
 }
 
 export function rebalanceContract(input = {}) {
@@ -109,7 +133,11 @@ export function rebalanceContract(input = {}) {
     ano: input.ano ?? 2027, mes: input.mes, contratantePublico: input.contratantePublico === true,
     fornecedorSimplesMei: input.fornecedorSimplesMei === true,
     compraPresencialDispensa: input.compraPresencialDispensa === true,
-    issPercent: input.issPercent ?? 0
+    issPercent: input.issPercent ?? 0,
+    contratanteTipo: input.contratanteTipo ?? null, importacao: input.importacao === true,
+    excecaoArt442Par1: input.excecaoArt442Par1 === true,
+    leiEspecificaCbsPercent: input.leiEspecificaCbsPercent ?? null,
+    outraReducaoPercent: input.outraReducaoPercent ?? 0
   });
   if (pub) {
     observacoesLegais.push(pub.aviso);
