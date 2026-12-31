@@ -6,7 +6,7 @@ máquina com um comando, sem conta, sem e-mail, sem banco e sem rede
 externa. Valores em centavos inteiros, premissa nunca presumida, memória
 de cálculo com fundamento em cada resultado.
 
-O problema: a partir de 01/03/2027 a CBS e as novas alíquotas do IBS
+Fiz para um problema concreto: a partir de 01/03/2027 a CBS e as novas alíquotas do IBS
 passam a valer sobre contratos em execução, e gestor, fiscal de contrato
 e contratada precisam separar três coisas que não se misturam —
 repactuação por custo de mão de obra, reajuste por índice contratual e
@@ -281,7 +281,7 @@ Para trocar alíquota ou parâmetro quando sair norma nova:
 
 ## Estado
 
-Obra entregue, manutenção por hobby quando houver tempo, sem suporte e
+Postei como está. Mexo quando houver tempo, por hobby, sem suporte e
 sem promessa de atualização. Erro com fonte pode ser aberto como issue;
 correção fiscal só entra com fundamento e caso-ouro.
 
