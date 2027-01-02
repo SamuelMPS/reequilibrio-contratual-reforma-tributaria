@@ -291,6 +291,6 @@ Licença MIT no código; marca não licenciada (ver `NOTICE`).
 
 ## Nota de limite — IN RFB 2.356/2026 e paridade (2026-12-26)
 
-- **IN RFB 2.356/2026** (DOU 16/12/2026, ed. extra 236-C, vigência 01/01/2027): retenção na fonte é antecipação compensável (art. 131) e **nunca** deve ser somada à carga tributária. Implementação de referência em `motor-tributario-br` (`src/retencao-fonte.mjs`).
+- **IN RFB 2.356/2026** (DOU 16/12/2026, ed. extra 236-C, vigência 01/01/2027): retenção na fonte é antecipação compensável (art. 131) e **nunca** deve ser somada à carga tributária. Implementação de referência em `motor-tributario-br` (`src/retencao-fonte.mjs`). Jan/fev/2027 tem dois cenários declarados, sem escolha silenciosa: manter a retenção de PIS/Cofins (pacote de 4,65% com a CSLL) enquanto CBS/IBS não cobram, ou aplicar a IN literal desde 01/01/2027, só IR e CSLL. Órgãos de estados, DF e municípios: IR obrigatório e CSLL de 1% só com convênio ativo. No reequilíbrio, retenção afeta o líquido do contrato, não a carga comparada; aqui é só nota de limite, sem cálculo.
 - **Paridade:** quando o `motor-tributario-br` mudar, validar paridade pelos casos-ouro.
 - **ADIs 8.053/8.071 (fato conferido em 2026-12-26):** referendo interrompido por pedido de destaque do min. Flávio Dino na sessão virtual de 21–22/12/2026; vai ao Plenário presencial, sem data. A decisão do relator segue com eficácia imediata (CBS/IBS/Seletivo em 01/03/2027; jan/fev 2027 sob o regime de 31/12/2026).
