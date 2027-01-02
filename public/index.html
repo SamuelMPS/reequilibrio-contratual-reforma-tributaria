@@ -102,6 +102,8 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600}.check{flex-direc
 </main>
 <script>
 const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const csvCell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[";\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 const brl=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const pct=v=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
 const num=v=>{const s=String(v).trim().replace(/\./g,'').replace(',','.');return s===''?null:Number(s)};
@@ -109,7 +111,7 @@ const bdiCampos=[['ac','AC — Administração central (%)','4'],['s','S — Seg
 $('bdi').innerHTML=bdiCampos.map(([k,l,v])=>`<div class="field"><label for="bdi-${k}">${l}</label><input id="bdi-${k}" inputmode="decimal" value="${v}"></div>`).join('');
 let itens=[{descricao:'',quantidade:'',custo:''}];
 function renderItens(){$('itens').innerHTML=itens.map((i,x)=>`<div class="grid" style="margin-bottom:8px">
-<div class="field"><label>Descrição do item ${x+1} *</label><input data-i="${x}" data-k="descricao" value="${i.descricao.replace(/"/g,'&quot;')}"></div>
+<div class="field"><label>Descrição do item ${x+1} *</label><input data-i="${x}" data-k="descricao" value="${esc(i.descricao)}"></div>
 <div class="field"><label>Quantidade *</label><input data-i="${x}" data-k="quantidade" inputmode="decimal" value="${i.quantidade}"></div>
 <div class="field"><label>Custo unitário base (R$) *</label><input data-i="${x}" data-k="custo" inputmode="decimal" value="${i.custo}"></div></div>`).join('');
 document.querySelectorAll('#itens input').forEach(el=>el.addEventListener('input',()=>{itens[el.dataset.i][el.dataset.k]=el.value}))}
@@ -140,14 +142,14 @@ $('resultado').innerHTML=`<section class="card"><h2>Resultado</h2><div class="kp
 <div class="kpi"><span>Impacto tributário</span><b>${brl(d.impactoGlobalTributario)}</b></div>
 <div class="kpi"><span>Com ${d.indiceReajuste} (${pct(d.variacaoIndicePercent)})</span><b>${brl(d.valorGlobalComIndice)}</b></div></div>
 <table><thead><tr><th>Item</th><th class="n">Qtd</th><th class="n">Original</th><th class="n">Reequilibrado</th><th class="n">Com índice</th></tr></thead>
-<tbody>${d.itens.map(i=>`<tr><td>${i.descricao}</td><td class="n">${i.quantidade}</td><td class="n">${brl(i.totalOriginal)}</td><td class="n">${brl(i.totalReequilibrado)}</td><td class="n">${brl(i.totalComIndice)}</td></tr>`).join('')}</tbody></table>
+<tbody>${d.itens.map(i=>`<tr><td>${esc(i.descricao)}</td><td class="n">${i.quantidade}</td><td class="n">${brl(i.totalOriginal)}</td><td class="n">${brl(i.totalReequilibrado)}</td><td class="n">${brl(i.totalComIndice)}</td></tr>`).join('')}</tbody></table>
 ${d.observacoesLegais.length?`<ul>${d.observacoesLegais.map(o=>`<li>${o}</li>`).join('')}</ul>`:''}
 <table><thead><tr><th>Memória de cálculo</th><th>Fórmula</th><th class="n">Resultado</th></tr></thead>
 <tbody>${d.memoriaCalculo.map(m=>`<tr><td>${m.label}</td><td>${m.formula}</td><td class="n">${m.isPercent?pct(m.valor):brl(m.valor)}</td></tr>`).join('')}</tbody></table>
 <p class="hint">Não é parecer jurídico nem fiscal. Confira enquadramento, créditos e cláusulas do contrato antes de decidir.</p>
 <div class="row no-print"><button type="button" id="csv">Baixar CSV</button><button type="button" onclick="window.print()">Imprimir / PDF</button></div></section>`;
 $('csv').onclick=()=>{const rows=[['Item','Qtd','Custo base','Original','Reequilibrado','Com indice'],...ultimo.itens.map(i=>[i.descricao,i.quantidade,i.custoUnitarioBase,i.totalOriginal,i.totalReequilibrado,i.totalComIndice]),...(ultimo.observacoesLegais||[]).map(o=>['Observação',o])];
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(';')).join('\n')],{type:'text/csv;charset=utf-8'}));a.download='reequilibrio-contratual.csv';a.click()};
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(csvCell).join(';')).join('\n')],{type:'text/csv;charset=utf-8'}));a.download='reequilibrio-contratual.csv';a.click()};
 $('resultado').scrollIntoView({behavior:'smooth'})}catch(err){$('erro').textContent=err.message}};
 </script>
 </body>
